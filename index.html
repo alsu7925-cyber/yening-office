@@ -2531,7 +2531,7 @@ body.locked{overflow:hidden}
     </div>
 
     <div class="stage" id="stage">
-      <img src="assets/office_bg.webp?v=12040812" alt="예닝 오피스 배경">
+      <img src="assets/office_bg.webp?v=12040821" alt="예닝 오피스 배경">
       <div class="loungeaux" aria-hidden="true"><b></b><b></b><b></b></div>
     </div>
     <div class="desk-list" id="deskList"></div>
@@ -3862,7 +3862,7 @@ body.locked{overflow:hidden}
   </div>
 </div>
 
-<script src="assets/pin.js?v=12040812"></script>
+<script src="assets/pin.js?v=12040821"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c =>
@@ -6167,7 +6167,7 @@ function walkerHTML(b){
 
 function buildStage(){
   const stage = $("#stage");
-  let html = `<img src="assets/office_bg.webp?v=12040812" alt="예닝 오피스 배경">`;
+  let html = `<img src="assets/office_bg.webp?v=12040821" alt="예닝 오피스 배경">`;
   html += `<div class="loungeaux" aria-hidden="true"><b></b><b></b><b></b></div>`;   /* 🛋️ v2.5 보조 소파 */
   html += `<img class="sportmat" src="assets/avatars/spobriefing_mat.png" alt="⚾ 스포츠 데스크 매트">`;
   html += ceoCardHTML(OFFICE.boss, POS.ceo);
@@ -6490,7 +6490,7 @@ if ($("#stripDue")) $("#stripDue").onclick = (ev) => {
 };
 if ($("#stripGoal")) $("#stripGoal").onclick = () => {
   const g = (OFFICE && OFFICE.goals) || {};
-  toast(`🎯 ${g.text || ""} · 애드포스트 승인 ${g.date || ""} · 오늘 목표 ${g.total || 0}/${g.goal || 26}편`);
+  toast(`🎯 애드포스트 승인 ${g.text || ""} (목표일 ${g.date || "-"}) · 오늘 목표 ${g.total || 0}/${g.goal || 26}편`);
   const b = $("#stGoalPct");
   if (b) { try { b.scrollIntoView({behavior:"smooth", block:"center"}); } catch(e) {} }
 };
@@ -12667,8 +12667,8 @@ if ($("#pane-score")) {
 }
 window.__v27Sub = v27Sub;
 </script>
-<script src="assets/budget-local.js?v=12040812"></script>
-<script src="assets/reels-local.js?v=12040812"></script>
-<script src="assets/mobile-patch.js?v=12040812"></script>
+<script src="assets/budget-local.js?v=12040821"></script>
+<script src="assets/reels-local.js?v=12040821"></script>
+<script src="assets/mobile-patch.js?v=12040821"></script>
 </body>
 </html>
