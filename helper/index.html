@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe6ef">
+<meta name="robots" content="noindex, nofollow">
+<title>예브 리뷰·체험단 도우미</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+<link rel="stylesheet" href="style.css?v=20261208">
+</head>
+<body>
+<div class="wrap">
+  <header class="app-head">
+    <div class="brand"><span class="logo">🧾</span><span>예브 리뷰·체험단 도우미</span></div>
+    <p class="sub">영수증 리뷰도, 체험단 신청멘트도 버튼 한 번에 복사해서 쓰세요.</p>
+    <a class="home" href="../">← 예닝 오피스로</a>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="도구 선택">
+    <button type="button" class="tab active" data-tab="review" role="tab" aria-selected="true">🧾 영수증 리뷰</button>
+    <button type="button" class="tab" data-tab="apply" role="tab" aria-selected="false">✍️ 체험단 신청멘트</button>
+  </nav>
+
+  <main>
+    <!-- ============ 영수증 리뷰 ============ -->
+    <section id="panel-review" role="tabpanel">
+      <div class="card">
+        <h2 class="card-title">🧾 어떤 곳에 다녀오셨어요?</h2>
+
+        <div class="field">
+          <span class="field-label">업종</span>
+          <div class="seg" id="rv-sector" role="group" aria-label="업종 선택">
+            <button type="button" class="seg-btn active" data-sector="food">맛집·카페</button>
+            <button type="button" class="seg-btn" data-sector="beauty">뷰티·미용실</button>
+            <button type="button" class="seg-btn" data-sector="medical">병원·동물병원</button>
+            <button type="button" class="seg-btn" data-sector="life">생활·기타</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">방문 메뉴·서비스 <span class="hint">(선택)</span></span>
+          <input id="rv-menu" type="text" placeholder="예) 고추짬뽕, 아메리카노" autocomplete="off">
+        </label>
+
+        <label class="field">
+          <span class="field-label">매장 이름 <span class="hint">(선택)</span></span>
+          <input id="rv-store" type="text" placeholder="예) 호룡각" autocomplete="off">
+        </label>
+
+        <div class="field">
+          <span class="field-label">키워드 <span class="hint">여러 개 선택</span></span>
+          <div class="chips" id="rv-chips"></div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">한 줄 메모 <span class="hint">(선택)</span></span>
+          <input id="rv-memo" type="text" placeholder="예) 국물 엄청 꾸덕하고 매움, 사이다 빼고" autocomplete="off">
+          <span class="field-help">쉼표로 나눠 적으면 문장으로 바꿔 넣고, 어울리는 키워드도 자동으로 골라 드려요.</span>
+        </label>
+
+        <div class="field">
+          <span class="field-label">길이</span>
+          <div class="seg" id="rv-length" role="group" aria-label="길이 선택">
+            <button type="button" class="seg-btn" data-len="short">짧게 2줄</button>
+            <button type="button" class="seg-btn active" data-len="normal">보통 4줄</button>
+            <button type="button" class="seg-btn" data-len="rich">정성 6줄+</button>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>포함·제외 옵션</summary>
+          <label class="field">
+            <span class="field-label">꼭 넣을 단어</span>
+            <input id="rv-require" type="text" placeholder="예) 주차, 재방문" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">빼고 싶은 단어</span>
+            <input id="rv-avoid" type="text" placeholder="예) 웨이팅" autocomplete="off">
+          </label>
+          <label class="toggle"><input type="checkbox" id="rv-emoji" checked><span>ㅋㅋ·이모지 넣기</span></label>
+          <label class="toggle"><input type="checkbox" id="rv-include-store" checked><span>매장 이름 넣기</span></label>
+        </details>
+
+        <button type="button" class="btn btn-primary" id="rv-generate">리뷰 3개 만들기 ✨</button>
+        <button type="button" class="btn btn-ghost" id="rv-sample">예시로 채워보기</button>
+      </div>
+
+      <div class="results" id="rv-results" hidden></div>
+    </section>
+
+    <!-- ============ 체험단 신청멘트 ============ -->
+    <section id="panel-apply" role="tabpanel" hidden>
+      <div class="card">
+        <h2 class="card-title">📋 공고를 붙여넣으면 자동으로 채워드려요</h2>
+
+        <label class="field">
+          <span class="field-label">체험단 공고 붙여넣기</span>
+          <textarea id="ap-notice" rows="5" placeholder="공고 내용을 그대로 붙여넣고 [자동 파싱]을 눌러주세요."></textarea>
+        </label>
+
+        <div class="field">
+          <button type="button" class="btn btn-secondary" id="ap-parse">🔎 자동 파싱</button>
+          <p class="parse-note" id="ap-parse-note"></p>
+        </div>
+
+        <label class="field">
+          <span class="field-label">매장명</span>
+          <input id="ap-store" type="text" placeholder="예) 호룡각" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">지역</span>
+          <input id="ap-region" type="text" placeholder="예) 경기 군포시 산본동" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">제공내역</span>
+          <input id="ap-provide" type="text" placeholder="예) 고추짬뽕 2인분 + 사이다 2캔" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">마감일</span>
+          <input id="ap-deadline" type="text" placeholder="예) 2026.12.20" autocomplete="off">
+        </label>
+
+        <div class="field">
+          <span class="field-label">블로그 채널</span>
+          <select id="ap-channel" aria-label="블로그 채널 선택"></select>
+          <div id="ap-custom-wrap" hidden>
+            <div style="height:8px"></div>
+            <input id="ap-custom-name" type="text" placeholder="채널 이름" autocomplete="off" style="margin-bottom:8px">
+            <input id="ap-custom-desc" type="text" placeholder="채널 소개 (선택)" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">방문 가능 요일·시간대 <span class="hint">여러 개 선택</span></span>
+          <div class="chips" id="ap-days"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">방문 인원</span>
+          <div class="seg" id="ap-people" role="group" aria-label="방문 인원">
+            <button type="button" class="seg-btn active" data-people="solo">혼자</button>
+            <button type="button" class="seg-btn" data-people="duo">2인</button>
+            <button type="button" class="seg-btn" data-people="family">가족·아이 동반</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">강조 포인트 <span class="hint">여러 개 선택</span></span>
+          <div class="chips" id="ap-highlights"></div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">나만의 추가 어필 <span class="hint">(선택)</span></span>
+          <input id="ap-extra" type="text" placeholder="예) 반려동물과 함께 방문 가능합니다" autocomplete="off">
+        </label>
+
+        <button type="button" class="btn btn-primary" id="ap-generate">신청멘트 3개 만들기 ✨</button>
+        <button type="button" class="btn btn-ghost" id="ap-sample">예시 공고 넣어보기</button>
+      </div>
+
+      <div class="results" id="ap-results" hidden></div>
+
+      <div class="card">
+        <h2 class="card-title">🕘 최근 생성 기록</h2>
+        <div id="ap-history"></div>
+        <button type="button" class="btn btn-ghost" id="ap-history-clear">기록 전체 삭제</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="notice">
+    이 페이지는 공개 페이지예요. 이름·전화번호·주소 같은 개인정보는 입력하지 마세요.<br>
+    입력한 내용은 브라우저 안에서만 처리되고 서버로 보내지 않아요.
+  </p>
+</div>
+
+<script src="app.js?v=20261208"></script>
+</body>
+</html>
