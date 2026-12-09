@@ -1182,8 +1182,8 @@
     // 문장이 계속 '~해요'로만 끝나지 않도록, 본문 한 곳에만 자연스러운 연결어를 붙인다
     if (body.length > 1 && rng() < 0.35) {
       const idx = 1 + Math.floor(rng() * (body.length - 1));
-      const conns = tone === 'b' ? ['그리고 ', '게다가 ', '덤으로 ']
-        : tone === 'i' ? ['그리고 ', '게다가 ', '참고로 ']
+      const conns = tone === 'b' ? ['그리고 ', '게다가 ']
+        : tone === 'i' ? ['그리고 ', '참고로 ', '게다가 ']
           : ['그리고 ', '게다가 ', '무엇보다 '];
       const conn = pick(conns, rng);
       if (!/^(그리고|게다가|무엇보다|참고로|덤으로)/.test(body[idx])) body[idx] = conn + body[idx];
