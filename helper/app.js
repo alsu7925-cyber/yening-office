@@ -989,11 +989,10 @@
     if (/(으)?ㄹ게요$|을게요$|볼게요$|올게요$|갈게요$/.test(t)) return '할게요';
     if (/(았|었|였)어요$/.test(t)) return '했어요';
     if (/해요$/.test(t)) return '해요';
-    if (/편이에요$/.test(t)) return '편이에요';
     if (/것 같아요$/.test(t)) return '것 같아요';
     if (/(네요|군요)$/.test(t)) return '네요';
     if (/더라고요$/.test(t)) return '더라고요';
-    if (/(이에요|예요)$/.test(t)) return '이에요';
+    if (/(편이에요|이에요|예요)$/.test(t)) return '이에요';
     if (/좋아요$/.test(t)) return '좋아요';
     if (/(세요|보세요|주세요)$/.test(t)) return '하세요';
     if (/어요$/.test(t)) return '어요';
@@ -1193,7 +1192,13 @@
 
     let closerPool = sec.closers[tone] || [];
     if (Array.isArray(st.chips) && st.chips.indexOf('revisit') >= 0) closerPool = ALT_CLOSERS[tone] || closerPool;
-    const closer = pickSentence(closerPool, ctx, state);
+    // 마무리 문장은 앞 문장과 낱말이 겹치지 않는 것을 우선한다(예: '방문 전에' 두 번)
+    const fresh = shuffle(closerPool, rng).map(function (s) { return fill(s, ctx); }).filter(function (t) {
+      if (!t || /\{[A-Z_]+\}/.test(t)) return false;
+      if (state.blocked.some(function (b) { return b && t.indexOf(b) >= 0; })) return false;
+      return contentTokens(t).every(function (w) { return !state.tokens.has(w); });
+    });
+    const closer = fresh.length ? fresh[0] : pickSentence(closerPool, ctx, state);
 
     // 조립: 도입 → 본문 첫 문장 → 메모 → 나머지 본문 → 필수어 → 마무리
     const middle = [];
