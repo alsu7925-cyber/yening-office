@@ -197,8 +197,9 @@
       label: '음료·디저트도 맛있어요',
       p: [
         '음료도 같이 시켰는데 깔끔해서 좋았어요.',
-        '디저트가 많이 달지 않아서 딱이었어요.',
-        '커피 맛이 진해서 식사 후에 마시기 좋더라고요.'
+        '디저트가 많이 달지 않아서 딱 좋더라고요.',
+        '커피 맛이 진해서 식사 후에 마시기 좋아요.',
+        '디저트까지 챙겨 먹을 만한 곳이에요.'
       ],
       b: [
         '디저트까지 맛있어서 완벽했어요 ㅋㅋ',
@@ -652,9 +653,9 @@
       openers: {
         p: [
           '{STORE}에서 {M} 먹고 왔어요.',
-          '{STORE}에 다녀왔어요. {M} 주문했는데 괜찮았어요.',
+          '{STORE}에 다녀왔어요. {M} 주문했는데 만족스러웠네요.',
           '오늘 {STORE}에서 {M} 먹고 왔네요.',
-          '{STORE} 다녀왔어요. 고민하다가 {M} 시켰어요.',
+          '{STORE} 다녀왔어요. 고민하다가 {M} 시켰는데 잘한 것 같아요.',
           '{STORE} 들렀다가 {M} 먹고 왔어요.'
         ],
         b: [
@@ -734,7 +735,7 @@
       chips: ['explain', 'detail', 'kind', 'shortwait', 'facility', 'price', 'reserve', 'petcalm', 'kids', 'parking', 'revisit'],
       openers: {
         p: [
-          '{STORE}에 다녀왔어요. {M} 때문에 방문했어요.',
+          '{STORE}에 다녀왔어요. {M} 때문에 간 곳이에요.',
           '{STORE}에서 진료받고 왔어요.',
           '{STORE} 방문해서 {M_EUL} 받았어요.'
         ],
@@ -773,7 +774,7 @@
       chips: ['fast', 'kind', 'price', 'location', 'clean', 'reserve', 'parking', 'kids', 'photo', 'value', 'revisit'],
       openers: {
         p: [
-          '{STORE}에 다녀왔어요. {M} 이용했어요.',
+          '{STORE}에 다녀왔어요. {M} 이용한 후기예요.',
           '{STORE}에서 {M} 받고 왔어요.',
           '{STORE} 다녀왔어요. {M} 맡기고 왔어요.'
         ],
@@ -1036,7 +1037,8 @@
       let score = state.rng() * 0.4;
       score -= shared * 3;
       const used = state.endingCounts[ek] || 0;
-      if (used >= 2) score -= 7;
+      if (used >= 2) score -= 9;
+      else if (state.lastEnding === ek) score -= 8;
       else if (state.recent && state.recent.indexOf(ek) >= 0) score -= 5;
       else if (used === 1) score -= 2;
       if (t === state.lastText) score -= 50;
